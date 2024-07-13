@@ -1,6 +1,6 @@
 # Plugin Gradle
 ### settings.gradle.kts
-```kotlin
+```kts
 settings.gradle.kts
 
 pluginManagement {
