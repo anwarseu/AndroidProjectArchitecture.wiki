@@ -1,4 +1,4 @@
-# Plugin Gradle
+# Gradle Management 
 ### settings.gradle.kts
 ```java
 settings.gradle.kts
@@ -25,4 +25,17 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS") // প্রজেক্ট �
      * ComposeDependencies.kt -  Compose Dependencies
      * BuildType.kt - এখানে একটা extention method তৈরী করে release এবং debug build এর সকল config গুলো কে যুক্ত করা হয়েছে। 
      * Kotlin.kt - এখানে একটা extention method তৈরী করে project এর সকল global config যেমন: java version, minSdk version... গুলো কে catalog version থেকে এনে ব্যবহার করা হয়েছে। 
+```
+
+### Plugin: এখানে আমরা categorically কিছু plugin class বানাবো। 
+```java
+1. AndroidApplicationComposeConventionPlugin.kt 
+2. AndroidApplicationConventionPlugin.kt
+3. AndroidDynamicFeatureConventionPlugin.kt
+4. AndroidFeatureUiConventionPlugin.kt
+5. AndroidLibraryComposeConventionPlugin.kt
+6. AndroidLibraryConventionPlugin.kt
+7. AndroidRoomConventionPlugin.kt
+8. JvmKtorConventionPlugin.kt
+9. JvmLibraryConventionPlugin.kt
 ```
