@@ -92,3 +92,24 @@ gradlePlugin {
 }
 ```
 ### 🥇 build-logic module এ settings.gradle.kts এবং gradle.properties file দুইটা বানাবো। 
+
+
+# Project Structure - Module
+```java
+   :app
+      plugins {
+         alias(libs.plugins.runique.android.library)
+         alias(libs.plugins.runique.jvm.ktor)
+      }
+
+     dependencies {
+         implementation(libs.bundles.koin)
+
+         implementation(projects.auth.domain)
+         implementation(projects.core.domain)
+         implementation(projects.core.data)
+    }
+```
+
+
+
