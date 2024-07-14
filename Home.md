@@ -110,11 +110,9 @@ plugins {
          implementation(projects.core.data)
     }
 ```
-```java
-   
-      
 
-   :auth:data
+### :auth:data
+```java
       plugins {
          alias(libs.plugins.runique.android.library)
          alias(libs.plugins.runique.jvm.ktor)
@@ -127,6 +125,39 @@ plugins {
         implementation(projects.core.domain)
         implementation(projects.core.data)
     }
+```
+
+### :auth:domain
+```java
+```
+
+### :auth:presentation
+```java
+```
+
+### :core:data
+```java
+```
+
+### :core:domain
+```java
+```
+
+### :core:database
+```java
+```
+
+### :core:presentation
+```java
+```
+
+
+```java
+   
+      
+
+   
+
    :auth:domain
       plugins {
          alias(libs.plugins.runique.jvm.library)
