@@ -110,8 +110,6 @@ gradlePlugin {
          implementation(projects.core.data)
     }
 
-***
-
    :auth:data
       plugins {
          alias(libs.plugins.runique.android.library)
@@ -147,19 +145,30 @@ gradlePlugin {
         implementation(projects.core.domain)
     }
 
-***
-   :auth:data
+   :core:data
       plugins {
          alias(libs.plugins.runique.android.library)
          alias(libs.plugins.runique.jvm.ktor)
       }
 
      dependencies {
+        implementation(libs.timber)
         implementation(libs.bundles.koin)
 
-        implementation(projects.auth.domain)
         implementation(projects.core.domain)
-        implementation(projects.core.data)
+        implementation(projects.core.database)
+    }
+   :core:database
+      plugins {
+         alias(libs.plugins.runique.android.library)
+         alias(libs.plugins.runique.android.room)
+      }
+
+     dependencies {
+        implementation(libs.bundles.koin)
+
+        implementation(projects.core.domain)
+        implementation(libs.org.mongodb.bson)
     }
    :auth:domain
       plugins {
@@ -168,19 +177,118 @@ gradlePlugin {
 
      dependencies {
 
-        implementation(projects.core.domain)
+        implementation(libs.kotlinx.coroutines.core)
 
     }
-   :auth:presentation
+   :core:presentation:designsystem
+      plugins {
+         alias(libs.plugins.runique.android.library.compose)
+      }
+
+     dependencies {
+
+        implementation(libs.androidx.core.ktx)
+        implementation(libs.androidx.compose.ui)
+        implementation(libs.androidx.compose.ui.graphics)
+        implementation(libs.androidx.compose.ui.tooling.preview)
+        debugImplementation(libs.androidx.compose.ui.tooling)
+        api(libs.androidx.compose.material3)
+
+    }
+   :core:presentation:designsystem
+      plugins {
+         alias(libs.plugins.runique.android.library.compose)
+      }
+
+     dependencies {
+
+        implementation(libs.androidx.compose.ui)
+        implementation(libs.androidx.compose.ui.graphics)
+        implementation(libs.androidx.lifecycle.runtime.compose)
+        implementation(libs.androidx.lifecycle.viewmodel.compose)
+        implementation(libs.androidx.compose.ui.tooling.preview)
+        implementation(libs.androidx.compose.material3)
+
+        implementation(projects.core.domain)
+        implementation(projects.core.presentation.designsystem)
+
+    }
+   :run:data
+      plugins {
+         alias(libs.plugins.runique.android.library)
+      }
+
+     dependencies {
+
+        implementation(libs.kotlinx.coroutines.core)
+        implementation(libs.google.android.gms.play.services.location)
+        implementation(libs.androidx.work)
+        implementation(libs.koin.android.workmanager)
+        implementation(libs.kotlinx.serialization.json)
+
+        implementation(projects.core.domain)
+        implementation(projects.core.database)
+        implementation(projects.run.domain)
+
+    }
+   :run:domain
+      plugins {
+         alias(libs.plugins.runique.jvm.library)
+      }
+
+     dependencies {
+
+         implementation(libs.kotlinx.coroutines.core)
+
+         implementation(projects.core.domain)
+
+    }
+   :run:location
+      plugins {
+         alias(libs.plugins.runique.android.library)
+      }
+
+     dependencies {
+
+         implementation(libs.androidx.core.ktx)
+
+         implementation(libs.bundles.koin)
+         implementation(libs.kotlinx.coroutines.core)
+         implementation(libs.google.android.gms.play.services.location)
+
+         implementation(projects.core.domain)
+         implementation(projects.run.domain)
+
+    }
+   :run:network
+      plugins {
+         alias(libs.plugins.runique.android.library)
+         alias(libs.plugins.runique.jvm.ktor)
+      }
+
+     dependencies {
+
+        implementation(libs.bundles.koin)
+
+        implementation(projects.core.domain)
+        implementation(projects.core.data)
+
+    }
+   :run:presentation
       plugins {
          alias(libs.plugins.runique.android.feature.ui)
       }
 
      dependencies {
-        implementation(libs.bundles.koin)
 
-        implementation(projects.auth.domain)
+        implementation(libs.coil.compose)
+        implementation(libs.google.maps.android.compose)
+        implementation(libs.androidx.activity.compose)
+        implementation(libs.timber)
+
         implementation(projects.core.domain)
+        implementation(projects.run.domain)
+
     }
 
 ```
