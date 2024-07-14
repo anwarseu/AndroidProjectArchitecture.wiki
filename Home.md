@@ -109,6 +109,80 @@ gradlePlugin {
          implementation(projects.core.domain)
          implementation(projects.core.data)
     }
+
+***
+
+   :auth:data
+      plugins {
+         alias(libs.plugins.runique.android.library)
+         alias(libs.plugins.runique.jvm.ktor)
+      }
+
+     dependencies {
+        implementation(libs.bundles.koin)
+
+        implementation(projects.auth.domain)
+        implementation(projects.core.domain)
+        implementation(projects.core.data)
+    }
+   :auth:domain
+      plugins {
+         alias(libs.plugins.runique.jvm.library)
+      }
+
+     dependencies {
+
+        implementation(projects.core.domain)
+
+    }
+   :auth:presentation
+      plugins {
+         alias(libs.plugins.runique.android.feature.ui)
+      }
+
+     dependencies {
+        implementation(libs.bundles.koin)
+
+        implementation(projects.auth.domain)
+        implementation(projects.core.domain)
+    }
+
+***
+   :auth:data
+      plugins {
+         alias(libs.plugins.runique.android.library)
+         alias(libs.plugins.runique.jvm.ktor)
+      }
+
+     dependencies {
+        implementation(libs.bundles.koin)
+
+        implementation(projects.auth.domain)
+        implementation(projects.core.domain)
+        implementation(projects.core.data)
+    }
+   :auth:domain
+      plugins {
+         alias(libs.plugins.runique.jvm.library)
+      }
+
+     dependencies {
+
+        implementation(projects.core.domain)
+
+    }
+   :auth:presentation
+      plugins {
+         alias(libs.plugins.runique.android.feature.ui)
+      }
+
+     dependencies {
+        implementation(libs.bundles.koin)
+
+        implementation(projects.auth.domain)
+        implementation(projects.core.domain)
+    }
+
 ```
 
 
