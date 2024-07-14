@@ -113,7 +113,7 @@ plugins {
 
 ### :auth:data
 ```java
-      plugins {
+ plugins {
          alias(libs.plugins.runique.android.library)
          alias(libs.plugins.runique.jvm.ktor)
       }
@@ -129,37 +129,7 @@ plugins {
 
 ### :auth:domain
 ```java
-```
-
-### :auth:presentation
-```java
-```
-
-### :core:data
-```java
-```
-
-### :core:domain
-```java
-```
-
-### :core:database
-```java
-```
-
-### :core:presentation
-```java
-```
-
-
-```java
-   
-      
-
-   
-
-   :auth:domain
-      plugins {
+plugins {
          alias(libs.plugins.runique.jvm.library)
       }
 
@@ -168,8 +138,11 @@ plugins {
         implementation(projects.core.domain)
 
     }
-   :auth:presentation
-      plugins {
+```
+
+### :auth:presentation
+```java
+plugins {
          alias(libs.plugins.runique.android.feature.ui)
       }
 
@@ -179,9 +152,11 @@ plugins {
         implementation(projects.auth.domain)
         implementation(projects.core.domain)
     }
+```
 
-   :core:data
-      plugins {
+### :core:data
+```java
+plugins {
          alias(libs.plugins.runique.android.library)
          alias(libs.plugins.runique.jvm.ktor)
       }
@@ -193,8 +168,24 @@ plugins {
         implementation(projects.core.domain)
         implementation(projects.core.database)
     }
-   :core:database
-      plugins {
+```
+
+### :core:domain
+```java
+plugins {
+         alias(libs.plugins.runique.jvm.library)
+      }
+
+     dependencies {
+
+        implementation(libs.kotlinx.coroutines.core)
+
+    }
+```
+
+### :core:database
+```java
+plugins {
          alias(libs.plugins.runique.android.library)
          alias(libs.plugins.runique.android.room)
       }
@@ -205,18 +196,11 @@ plugins {
         implementation(projects.core.domain)
         implementation(libs.org.mongodb.bson)
     }
-   :auth:domain
-      plugins {
-         alias(libs.plugins.runique.jvm.library)
-      }
+```
 
-     dependencies {
-
-        implementation(libs.kotlinx.coroutines.core)
-
-    }
-   :core:presentation:designsystem
-      plugins {
+### :core:presentation:designsystem
+```java
+plugins {
          alias(libs.plugins.runique.android.library.compose)
       }
 
@@ -230,26 +214,11 @@ plugins {
         api(libs.androidx.compose.material3)
 
     }
-   :core:presentation:designsystem
-      plugins {
-         alias(libs.plugins.runique.android.library.compose)
-      }
+```
 
-     dependencies {
-
-        implementation(libs.androidx.compose.ui)
-        implementation(libs.androidx.compose.ui.graphics)
-        implementation(libs.androidx.lifecycle.runtime.compose)
-        implementation(libs.androidx.lifecycle.viewmodel.compose)
-        implementation(libs.androidx.compose.ui.tooling.preview)
-        implementation(libs.androidx.compose.material3)
-
-        implementation(projects.core.domain)
-        implementation(projects.core.presentation.designsystem)
-
-    }
-   :run:data
-      plugins {
+### :run:data
+```java
+plugins {
          alias(libs.plugins.runique.android.library)
       }
 
@@ -266,20 +235,11 @@ plugins {
         implementation(projects.run.domain)
 
     }
-   :run:domain
-      plugins {
-         alias(libs.plugins.runique.jvm.library)
-      }
+```
 
-     dependencies {
-
-         implementation(libs.kotlinx.coroutines.core)
-
-         implementation(projects.core.domain)
-
-    }
-   :run:location
-      plugins {
+### :run:location
+```java
+plugins {
          alias(libs.plugins.runique.android.library)
       }
 
@@ -295,8 +255,11 @@ plugins {
          implementation(projects.run.domain)
 
     }
-   :run:network
-      plugins {
+```
+
+### :run:network
+```java
+plugins {
          alias(libs.plugins.runique.android.library)
          alias(libs.plugins.runique.jvm.ktor)
       }
@@ -309,8 +272,26 @@ plugins {
         implementation(projects.core.data)
 
     }
-  ** :run:presentation**
-      plugins {
+```
+
+### :run:domain
+```java
+plugins {
+         alias(libs.plugins.runique.jvm.library)
+      }
+
+     dependencies {
+
+         implementation(libs.kotlinx.coroutines.core)
+
+         implementation(projects.core.domain)
+
+    }
+```
+
+### :run:presentation
+```java
+plugins {
          alias(libs.plugins.runique.android.feature.ui)
       }
 
@@ -325,8 +306,4 @@ plugins {
         implementation(projects.run.domain)
 
     }
-
 ```
-
-
-
