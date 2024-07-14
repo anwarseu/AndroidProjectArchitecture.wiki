@@ -39,3 +39,5 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS") // প্রজেক্ট �
 8. JvmKtorConventionPlugin.kt
 9. JvmLibraryConventionPlugin.kt
 ```
+
+### plugin গুলো কে resgistration করবো name, class, id দিয়ে এখানে build.gradle.kts 
