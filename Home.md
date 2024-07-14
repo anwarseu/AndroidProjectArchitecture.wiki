@@ -91,3 +91,4 @@ gradlePlugin {
     }
 }
 ```
+### build-logic module এ settings.gradle.kts এবং gradle.properties file দুইটা বানাবো। 
