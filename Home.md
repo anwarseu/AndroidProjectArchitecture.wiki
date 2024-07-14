@@ -274,7 +274,7 @@ gradlePlugin {
         implementation(projects.core.data)
 
     }
-   :run:presentation
+  ** :run:presentation**
       plugins {
          alias(libs.plugins.runique.android.feature.ui)
       }
